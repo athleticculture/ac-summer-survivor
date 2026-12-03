@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer Survivor 2026/27 | Athletic Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --teal:#5fcfdf; --teal-d:#2fb3c6; --teal-l:#bfeef5;
+  --char:#53555a; --ink:#0c0d0f; --panel:#141518; --panel-2:#1b1d21;
+  --cream:#f5f1ea; --sun:#ff8a4c; --sun-l:#ffd2a8;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14); --muted:#8e9196; --text:#e9eaec;
+  --r:14px;
+  --head:'Titling Gothic FB Wide','Archivo',system-ui,sans-serif;
+  --body:'Futura PT','Futura','Jost','Century Gothic',system-ui,sans-serif;
+  --navh:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-weight:400;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:var(--navh)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.h1,.h2,.h3,.eyebrow,.btn,.tab,.badge,.mono{font-family:var(--head);text-transform:uppercase}
+.h1{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:clamp(34px,8.4vw,68px);line-height:.92;letter-spacing:-.005em;margin:0;color:#fff}
+.h2{font-weight:800;font-stretch:118%;font-variation-settings:"wdth" 118;font-size:clamp(21px,3.4vw,30px);line-height:1.08;margin:0 0 12px;color:#fff;letter-spacing:.005em}
+.h3{font-weight:700;font-stretch:112%;font-variation-settings:"wdth" 112;font-size:13.5px;line-height:1.25;margin:0 0 4px;letter-spacing:.04em;color:#fff}
+.eyebrow{font-weight:700;font-size:10.5px;letter-spacing:.2em;color:var(--teal);font-stretch:112%;font-variation-settings:"wdth" 112}
+.muted{color:var(--muted)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.loading{padding:28vh 20px;text-align:center;color:var(--muted);font-size:14px}
+
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+ 
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 20px;background:rgba(12,13,15,.85);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mono{font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;font-size:14px;background:var(--teal);color:#000;border-radius:6px;padding:4px 6px 3px;line-height:1}
+.word{display:flex;flex-direction:column;font-size:9px;letter-spacing:.22em;line-height:1.2;color:#cfd1d4}
+.word span:last-child{font-weight:600;color:#fff}
+.nav{display:flex;gap:2px}
+.tab{appearance:none;border:0;background:transparent;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:8px 12px;border-radius:999px;cursor:pointer;color:#b9bcc0;font-stretch:112%;font-variation-settings:"wdth" 112;transition:color .15s,background .15s}
+.tab:hover{color:#fff}
+.tab.on{background:rgba(95,207,223,.14);color:var(--teal)}
+.tab .lk{opacity:.6;margin-left:3px;font-size:9px}
+
+ 
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-stretch:112%;font-variation-settings:"wdth" 112;font-size:11.5px;letter-spacing:.1em;padding:14px 22px;border-radius:10px;background:var(--teal);color:#05191c;transition:background .15s,transform .15s}
+.btn:hover{background:#7ad9e6}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.ghost:hover{background:rgba(255,255,255,.05)}
+.btn.sm{padding:11px 16px;font-size:10.5px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+ 
+.hero{position:relative;overflow:hidden;padding:64px 0 56px;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(700px 380px at 92% 0%, rgba(255,138,76,.20), transparent 65%),
+    radial-gradient(700px 500px at 0% 100%, rgba(95,207,223,.22), transparent 60%),
+    linear-gradient(180deg,#0f2a2f 0%,var(--ink) 100%)}
+.hero .sun-disc{position:absolute;right:-70px;top:40px;width:300px;height:300px;border-radius:50%;
+  background:repeating-linear-gradient(180deg,var(--sun) 0 14px,transparent 14px 24px);opacity:.28;
+  -webkit-mask:linear-gradient(180deg,#000 25%,transparent 90%);mask:linear-gradient(180deg,#000 25%,transparent 90%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .presents{display:flex;gap:8px;font-size:10.5px;letter-spacing:.24em;font-weight:600;margin-bottom:14px;color:#cfe3e6}
+.hero .dates{display:inline-block;margin:18px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line-2);color:#fff;padding:6px 11px;border-radius:999px;font-family:var(--head);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:10.5px;letter-spacing:.12em}
+.tag{font-family:var(--head);font-stretch:115%;font-variation-settings:"wdth" 115;font-weight:800;text-transform:uppercase;font-size:clamp(14px,2vw,17px);line-height:1.3;margin:22px 0 8px;color:#fff;letter-spacing:.02em}
+.hero p.lede{max-width:520px;color:#c3cbcd;font-size:15px;margin:0 0 20px}
+.swoosh{display:block;width:min(380px,80%);height:14px;margin:10px 0 0;color:var(--teal);opacity:.9}
+.big3{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px}
+.big3 span{font-family:var(--head);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#dfe3e5;border:1px solid var(--line-2);border-radius:999px;padding:6px 11px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.countdown{display:flex;gap:8px;margin-top:12px}
+.countdown div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 0;width:62px;text-align:center}
+.countdown b{display:block;font-family:var(--head);font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;font-size:19px;line-height:1.1;color:#fff}
+.countdown small{font-size:9px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+
+ 
+.sec{padding:64px 0;position:relative}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec.cream{background:var(--cream);color:#2a2b2e;border-top:0}
+.sec.cream .h2,.sec.cream .h3{color:#111}
+.sec.cream .eyebrow{color:#138a9b}
+.sec.cream .muted{color:#6b6c70}
+.sec.teal{background:var(--teal);color:#05191c}
+.sec.teal .eyebrow{color:#05191c}
+.sec.char{background:#111215}
+.sec-head{margin-bottom:24px;max-width:620px}
+.sec-head p{margin:0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card .muted{font-size:14px}
+.cream .card{background:#fff;border-color:#ebe4d8}
+.pill-n{font-family:var(--head);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1;color:var(--teal);margin-bottom:8px}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:6px 20px}
+.rule-list{list-style:none;margin:0;padding:0}
+.rule-list li{padding:14px 0 14px 22px;border-bottom:1px solid var(--line);position:relative;font-size:14px;color:#c9cdd0}
+.rule-list li:last-child{border-bottom:0}
+.rule-list li b{color:#fff;font-weight:600}
+.rule-list li:before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.inc{display:flex;gap:14px;align-items:flex-start}
+.inc i{flex:0 0 auto;font-style:normal;font-family:var(--head);font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;font-size:12px;color:var(--teal);letter-spacing:.06em;padding-top:1px;min-width:22px}
+
+.prize{position:relative;overflow:hidden;border-radius:18px;padding:40px 32px;
+  background:radial-gradient(420px 260px at 100% 0%,rgba(255,210,168,.28),transparent 70%),linear-gradient(135deg,#0d5b66 0%,#0b2a2f 75%);border:1px solid var(--line-2)}
+.prize .val{display:inline-block;background:var(--sun);color:#1a0d05;font-family:var(--head);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;padding:5px 10px;border-radius:999px;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.prize .h1{font-size:clamp(26px,5vw,44px);margin:16px 0 14px;line-height:1}
+.prize p{max-width:540px;margin:0 0 8px;font-size:15px !important;color:#dfe9eb}
+
+.merch{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+.merch-card{cursor:pointer;border-radius:14px;padding:12px;background:#fff;border:2px solid #ebe4d8;transition:border-color .15s,box-shadow .15s;color:#111}
+.merch-card .h3{margin-top:2px}
+.merch-card .muted{font-size:13px}
+.merch-card.sel{border-color:var(--teal-d);box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+.merch-art{aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden}
+.merch-art.towel{background:repeating-linear-gradient(90deg,var(--teal) 0 18px,#fff 18px 26px,var(--sun) 26px 34px,#fff 34px 42px)}
+.merch-art.cap{background:radial-gradient(circle at 50% 62%,#fff 0 34%,transparent 35%),var(--teal)}
+.merch-art span{background:#0c0d0f;color:#fff;font-family:var(--head);font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;font-size:9.5px;padding:5px 8px;border-radius:4px;letter-spacing:.1em}
+
+.beach{border-radius:18px;padding:36px 32px;background:linear-gradient(180deg,#ffdcbc 0%,#ffbf92 46%,#5fcfdf 46.5%,#3dbccd 100%);color:#1b1206;position:relative;overflow:hidden}
+.beach .h2{color:#111}
+.beach .eyebrow{color:#7a3a12}
+.beach p{max-width:520px;font-size:15px !important}
+
+details.faq{border-bottom:1px solid var(--line);padding:16px 0}
+details.faq summary{cursor:pointer;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;color:#fff}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"+";color:var(--teal);font-size:18px;line-height:1}
+details.faq[open] summary:after{content:"–"}
+details.faq p{margin:8px 0 0;color:#aeb2b6;font-size:14px}
+
+ 
+.form{background:#fff;color:#1d1e21;border-radius:18px;padding:28px;max-width:520px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.form .h2{color:#111}
+.form .eyebrow{color:#138a9b}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:12px;font-weight:500;margin-bottom:5px;color:#55575c}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid #dcdee1;border-radius:10px;padding:12px 13px;background:#fff;color:#111;outline:none;font-size:16px;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,#777 50%),linear-gradient(135deg,#777 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--teal-d);box-shadow:0 0 0 3px rgba(95,207,223,.25)}
+.fee{display:flex;gap:10px;align-items:flex-start;background:#f2fafb;border:1px solid #d5eef2;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;margin:4px 0 16px;color:#33363a}
+.fee input{margin-top:2px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--teal-d)}
+.err{color:#c0392b;font-size:13px;min-height:18px;margin:8px 0 0}
+
+ 
+.locked-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.locked-wrap .blur{filter:blur(6px) saturate(.7);opacity:.45;pointer-events:none;padding:18px}
+.locked-over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,rgba(12,13,15,.3),rgba(12,13,15,.88));padding:20px}
+.lock-ico{width:44px;height:44px;border-radius:50%;background:rgba(95,207,223,.15);color:var(--teal);display:grid;place-items:center;margin:0 auto 12px;font-size:18px;border:1px solid rgba(95,207,223,.35)}
+.locked-over .btn{margin-top:4px}
+
+ 
+.wrap.page{padding-top:32px;padding-bottom:56px}
+.dash-head{padding:32px 0 20px}
+.me{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:linear-gradient(140deg,#10343a,var(--panel) 65%);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ring{--p:0;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),rgba(255,255,255,.07) 0)}
+.ring>div{width:112px;height:112px;border-radius:50%;background:#111316;display:grid;place-items:center;text-align:center}
+.ring b{font-family:var(--head);font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;font-size:32px;line-height:1;color:#fff}
+.ring small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:var(--head);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:800;font-size:17px;color:#fff;line-height:1.2}
+.stat small{color:var(--muted);font-size:10.5px;letter-spacing:.04em}
+.badge{display:inline-flex;align-items:center;gap:5px;font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:9.5px;letter-spacing:.12em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe2e4;line-height:1.2}
+.badge.ok{background:var(--sun);color:#1a0d05}
+.badge.teal{background:rgba(95,207,223,.15);color:var(--teal)}
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.wk{text-align:center}
+.wk .bar{height:34px;border-radius:6px;background:rgba(255,255,255,.06);position:relative;overflow:hidden;margin-bottom:4px}
+.wk .bar i{position:absolute;left:0;right:0;bottom:0;background:var(--teal);border-radius:6px}
+.wk b{font-size:12px !important;color:#fff}
+.wk small{font-size:10px;color:var(--muted)}
+.wk br{display:none}
+.wk b{display:block;line-height:1.2}
+
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:28px 0 4px}
+.board{width:100%;border-collapse:separate;border-spacing:0 6px}
+.board th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:0 12px}
+.board td{background:var(--panel);padding:11px 12px;vertical-align:middle;font-size:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.board td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;font-family:var(--head);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:800;width:44px;color:var(--muted);font-size:12px}
+.board tr:nth-child(-n+3) td:first-child{color:var(--teal)}
+.board td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0;width:30px}
+.board tr.mine td{background:#12292d;border-color:rgba(95,207,223,.3)}
+.board b{font-weight:600;font-size:13px;color:#fff}
+.prog{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;min-width:70px}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.prog.done i{background:var(--sun)}
+.dots{display:flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12)}
+.dots i.on{background:var(--sun)}
+.board .nm{font-weight:500;color:#fff;white-space:nowrap}
+.board .nm .badge{margin-left:6px}
+
+ 
+.missions{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.mission{border-radius:16px;padding:20px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden}
+.mission.open{background:linear-gradient(160deg,#0f3439,var(--panel) 70%);border-color:rgba(95,207,223,.35)}
+.mission.done{border-color:rgba(255,138,76,.5)}
+.mission .wkno{font-family:var(--head);font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:900;font-size:40px;line-height:.9;color:rgba(255,255,255,.05);position:absolute;right:16px;top:14px}
+.mission.locked{padding:16px 20px}
+.mission.locked .h3{color:var(--muted);margin-top:6px !important;font-size:12.5px}
+.mission.locked .muted{font-size:13px}
+.mission .h3{font-size:16px !important}
+.mission p{font-size:14px !important;color:#c4cacc !important}
+.drop{display:block;border:1px dashed rgba(95,207,223,.5);border-radius:10px;padding:14px;text-align:center;cursor:pointer;margin:14px 0 8px;font-size:14px;color:#cfe9ed;transition:background .15s}
+.drop:hover{background:rgba(95,207,223,.06)}
+.drop input{display:none}
+.mission textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line-2);border-radius:10px;padding:11px;color:#fff;resize:vertical;min-height:56px;margin-bottom:10px;font-size:16px}
+.mission .card{font-size:13.5px !important;padding:12px !important;color:#c4cacc}
+.bonus{display:flex;gap:8px;align-items:center;background:rgba(255,138,76,.1);border:1px solid rgba(255,138,76,.3);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:12px;color:#ffd9c2}
+
+ 
+.filters{display:flex;gap:6px;overflow-x:auto;margin:0 -20px 18px;padding:0 20px 2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line-2);background:transparent;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px;color:#c9cdd0;white-space:nowrap}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.wall{columns:3 260px;column-gap:12px}
+.post{break-inside:avoid;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.post .media img{width:100%}
+.post .pdf{display:flex;gap:10px;align-items:center;padding:20px 16px;background:linear-gradient(135deg,#0f3439,var(--panel));text-decoration:none;font-size:14px}
+.post .pdf b{background:var(--sun);color:#1a0d05;border-radius:6px;padding:4px 7px;font-size:10.5px;font-weight:700}
+.post .meta{padding:12px 14px}
+.post .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.post .who b{color:#fff;font-weight:600}
+.post .cap{margin:6px 0 8px;font-size:14px;color:#cfd3d6;white-space:pre-wrap}
+.like{border:1px solid var(--line-2);background:transparent;border-radius:999px;padding:5px 10px;cursor:pointer;font-size:12.5px;color:#dfe2e4}
+.like.on{background:rgba(255,138,76,.15);border-color:rgba(255,138,76,.5);color:#ffd2b5}
+.empty{border:1px dashed var(--line-2);border-radius:14px;padding:36px 20px;text-align:center;color:var(--muted);font-size:14px}
+
+ 
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding:2px 0 4px}
+.day{min-height:78px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;position:relative;font-size:11px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day .n{font-weight:500;font-size:12px;color:#dfe2e4}
+.day.today{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.day.past{opacity:.55}
+.day.trained{background:#10292d}
+.day.trained .n:after{content:" ✓";color:var(--teal)}
+.ev{border-radius:4px;padding:2px 5px;font-size:10px;line-height:1.3;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.m{background:var(--teal);color:#05191c}
+.ev.h{background:rgba(255,255,255,.08);color:#c9cdd0}
+.ev.f{background:var(--sun);color:#1a0d05}
+.wk-label{grid-column:1/-1;font-family:var(--head);font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+ 
+.login{max-width:420px;margin:56px auto;text-align:center}
+.login .form{text-align:left;margin-top:18px}
+
+.testbar{background:#2a1a10;color:#ffc7a3;text-align:center;font-size:11.5px;padding:6px 12px;border-bottom:1px solid rgba(255,138,76,.25)}
+.testbar a{font-weight:600;color:#fff}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--navh));transform:translateX(-50%) translateY(16px);opacity:0;background:#fff;color:#111;padding:11px 18px;border-radius:999px;font-weight:500;font-size:14px;z-index:80;transition:transform .2s,opacity .2s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:90vw;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+.foot{border-top:1px solid var(--line);padding:24px 20px;text-align:center;font-size:12px;color:var(--muted)}
+.foot div:first-child{color:#c9cdd0}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+ 
+@media (max-width:720px){
+  :root{--navh:calc(62px + env(safe-area-inset-bottom))}
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .top{height:52px;padding:0 16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,13,15,.97)}
+  .g4{grid-template-columns:1fr 1fr}
+  .g4 .card{padding:14px}
+  .g4 .h3{font-size:12px}
+  .g4 .muted{font-size:13px}
+  .word{display:flex}
+   
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:55;justify-content:space-around;gap:0;background:rgba(12,13,15,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tab{flex:1;padding:12px 4px;font-size:9.5px;letter-spacing:.08em;border-radius:10px;text-align:center}
+  .sec{padding:44px 0}
+  .hero{padding:40px 0 36px}
+  .hero .sun-disc{width:190px;height:190px;right:-60px;top:24px;opacity:.22}
+  .cta-row .btn{flex:1 1 100%}
+  .countdown div{width:auto;flex:1}
+  .grid{gap:10px}
+  .card{padding:16px}
+  .prize,.beach{padding:28px 20px;border-radius:16px}
+  .form{padding:22px 18px;border-radius:16px}
+  .row2{grid-template-columns:1fr 1fr}
+  .merch{gap:10px}
+  .me{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 16px;gap:14px}
+  .me > div:last-child{width:100%}
+  .ring{width:118px;height:118px}.ring>div{width:100px;height:100px}.ring b{font-size:28px}
+  .stats{grid-template-columns:repeat(2,1fr);text-align:left}
+  .weeks{gap:4px}
+  .hide-sm{display:none}
+  .board th{padding:0 8px}
+  .board td{padding:10px 8px;font-size:13px}
+  .board td:first-child{width:32px}
+  .board .nm{white-space:normal}
+  .board b{font-size:12px;min-width:36px !important}
+  .missions{grid-template-columns:1fr}
+  .wall{columns:2 150px;column-gap:8px}
+  .post{margin-bottom:8px}
+  .post .meta{padding:10px}
+  .post .cap{font-size:13px}
+  .cal{gap:3px}
+  .day{min-height:48px;padding:4px;border-radius:6px}
+  .day .n{font-size:11px}
+  .day.trained .n:after{content:""}
+  .day.trained{box-shadow:inset 0 -3px 0 var(--teal)}
+  .ev{font-size:0;height:4px;padding:0;border-radius:2px}
+  .login{margin:36px auto}
+  .toast{font-size:13px}
+}
+@media (max-width:380px){
+  .row2{grid-template-columns:1fr}
+  .wall{columns:1}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#" data-go="home" aria-label="Athletic Culture">
+      <span class="mono">AC</span>
+      <span class="word"><span>ATHLETIC</span><span>CULTURE</span></span>
+    </a>
+    <nav id="nav" class="nav"></nav>
+  </header>
+
+  <main id="app"><div class="loading">Loading Summer Survivor…</div></main>
+
+  <footer class="foot">
+    <div>Athletic Culture • Summer Survivor 2026/27</div>
+    <div class="muted">Scan in every visit. If it’s not scanned, it doesn’t count.</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>window.onerror=function(msg,src,line,col){var a=document.getElementById('app');if(a)a.innerHTML='<div class="loading">Script error: '+String(msg).replace(/</g,'&lt;')+' (line '+line+':'+col+')</div>';};window.FORCED_PHASE = '';
+  window.SS_API_URL = 'https://script.google.com/macros/s/AKfycbz7NiAKIDKLTruNLi43oVgQvHMS1x6bIoHrSr2OvsePZHu8IfAq8n2deeYm6AfxjiojKw/exec';</script>
+  <script>
+/* ============================================================
+   SUMMER SURVIVOR — front end
+   Runs inside Apps Script (google.script.run) or, when opened
+   as a plain file, against a built-in demo backend for preview.
+   ============================================================ */
+(function(){
+'use strict';
+
+// ---------------------------------------------------------------- backend bridge
+const IN_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+const API_URL = window.SS_API_URL || '';
+function call(fn){
+  const args = Array.prototype.slice.call(arguments,1);
+  if (!IN_GAS && API_URL && params.get('demo')!=='1') {
+    return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
+      .then(r=>{ if(!r.ok) throw new Error('Server error ('+r.status+'). Please try again.'); return r.json(); })
+      .then(j=>{ if(j.error) throw new Error(j.error); return j.result; });
+  }
+  if (!IN_GAS) return Mock[fn].apply(null,args);
+  return new Promise((res,rej)=>{
+    const runner=google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e && e.message ? e : new Error(String(e))));
+    runner[fn].apply(runner,args);
+  });
+}
+
+// ---------------------------------------------------------------- state
+const params = new URLSearchParams(location.search);
+let forced = (window.FORCED_PHASE && window.FORCED_PHASE.indexOf('<?')<0 ? window.FORCED_PHASE : '') || params.get('phase') || '';
+const S = { boot:null, user:null, view:'home', wallWeek:0, justRegistered:false };
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('ss27_'+k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem('ss27_'+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem('ss27_'+k); }catch(e){} }
+};
+S.user = store.get('user');
+
+const $ = s => document.querySelector(s);
+const app = $('#app'), nav = $('#nav');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pd = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice = s => { const d=pd(s); return DOW[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]; };
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),3200); }
+const swoosh = '<svg class="swoosh" viewBox="0 0 560 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 120 6, 260 4, 556 9 M 30 18 C 200 12, 380 13, 520 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+// ---------------------------------------------------------------- nav
+function renderNav(){
+  const live = S.boot.phase !== 'reg';
+  const items = live
+    ? [['board','Scoreboard'],['missions','Missions'],['wall','Wall'],['calendar','Calendar']]
+    : [['home','Summer Pass'],['preview','Dashboard <span class="lk">🔒</span>']];
+  if (live && S.user) items.push(['logout','Sign out']);
+  nav.innerHTML = items.map(([k,l])=>`<button class="tab ${S.view===k?'on':''}" data-go="${k}">${l}</button>`).join('');
+}
+document.addEventListener('click', e=>{
+  const g = e.target.closest('[data-go]'); if(!g) return;
+  e.preventDefault();
+  const v = g.getAttribute('data-go');
+  if (v==='logout'){ store.del('user'); S.user=null; return go('board'); }
+  if (v==='register'){ if(S.view!=='home'){ go('home'); setTimeout(()=>$('#register') && $('#register').scrollIntoView(),60);} else $('#register').scrollIntoView(); return; }
+  go(v);
+});
+function go(v){ S.view=v; window.scrollTo(0,0); route(); }
+
+function testBar(){
+  if (!forced && IN_GAS) return '';
+  const label = IN_GAS ? 'Preview mode: <b>'+esc(forced)+'</b>' : 'Demo preview (sample data)';
+  const other = (S.boot.phase==='reg') ? 'live' : 'reg';
+  return `<div class="testbar">${label} — <a href="#" id="flip">switch to ${other==='live'?'challenge (live) view':'registration view'}</a></div>`;
+}
+function bindTestBar(){
+  const f=$('#flip'); if(!f) return;
+  f.onclick=e=>{ e.preventDefault(); forced = S.boot.phase==='reg' ? 'live':'reg'; boot(); };
+}
+
+// ---------------------------------------------------------------- routing
+async function boot(){
+  try{
+    S.boot = await call('getBootstrap', forced);
+    S.view = S.boot.phase==='reg' ? 'home' : 'board';
+    route();
+  }catch(e){ app.innerHTML = `<div class="loading">Couldn’t load: ${esc(e.message)}</div>`; }
+}
+function route(){
+  renderNav();
+  const live = S.boot.phase !== 'reg';
+  if (!live){
+    if (S.view==='preview') return renderTeaser();
+    return renderLanding();
+  }
+  if (!S.user) return renderLogin();
+  if (S.view==='missions') return renderMissions();
+  if (S.view==='wall') return renderWall();
+  if (S.view==='calendar') return renderCalendar();
+  return renderBoard();
+}
+
+// ---------------------------------------------------------------- countdown
+function countdownHTML(){ return '<div class="countdown" id="cd"></div>'; }
+function startCountdown(){
+  const el=$('#cd'); if(!el) return;
+  const target = pd(S.boot.start).getTime();
+  const tick=()=>{
+    if(!document.body.contains(el)) return clearInterval(h);
+    let ms=Math.max(0,target-Date.now());
+    const d=Math.floor(ms/864e5); ms-=d*864e5; const h_=Math.floor(ms/36e5); ms-=h_*36e5; const m=Math.floor(ms/6e4); const s=Math.floor((ms%6e4)/1e3);
+    el.innerHTML=[[d,'Days'],[h_,'Hrs'],[m,'Mins'],[s,'Secs']].map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><small>${l}</small></div>`).join('');
+  };
+  tick(); const h=setInterval(tick,1000);
+}
+function reveal(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+
+// ---------------------------------------------------------------- LANDING / REGISTRATION
+function renderLanding(){
+  const b=S.boot;
+  app.innerHTML = testBar() + `
+  <section class="hero">
+    <div class="sun-disc" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="presents"><span>ATHLETIC CULTURE</span><span>PRESENTS</span></div>
+      <h1 class="h1">Summer<br>Survivor</h1>
+      ${swoosh}
+      <div class="dates">2026/27 • 21 DEC – 31 JAN</div>
+      <div class="tag">Enjoy your summer.<br>Don’t lose your momentum.</div>
+      <p class="lede">Not a weight loss challenge. Not a transformation challenge. Just six weeks of showing up, staying consistent and making the most of your summer.</p>
+      <div class="big3"><span>6 Weeks</span><span>24 Sessions</span><span>6 Missions</span></div>
+      <div class="cta-row">
+        <a class="btn" href="#" data-go="register">Secure your Summer Pass — ${esc(b.fee)}</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <div class="eyebrow" style="margin-top:28px;color:#9fb3b6">Kicks off in</div>
+      ${countdownHTML()}
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="eyebrow">Why Summer Survivor</div>
+      <h2 class="h2" style="max-width:820px">It’s not about how you look. It’s about showing up.</h2>
+      <p class="muted" style="max-width:620px;margin:0 0 24px">Christmas lunches, holidays, beach days — enjoy all of it. Summer Survivor gives you a reason to keep showing up when your usual routine changes, so you start 2027 ahead, not over.</p>
+      <div class="grid g4">
+        ${[['Accountability','A reason to keep showing up when routines change.'],['Consistency over perfection','No need to train every day or give up your favourite foods.'],['Balance','Fitness should complement your summer, not control it.'],['Community','Train alongside people chasing the same goal — and celebrate the small wins.']]
+          .map(([t,d])=>`<div class="card reveal"><div class="h3">${t}</div><div class="muted">${d}</div></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap grid g2" style="align-items:start;gap:40px">
+      <div>
+        <div class="eyebrow">How to become a Survivor</div>
+        <h2 class="h2">Two things.<br>Six weeks.</h2>
+        <div class="grid" style="gap:14px">
+          <div class="card reveal"><div class="pill-n">24</div><div class="h3" style="margin-top:8px">Training sessions</div><div class="muted">Group classes and your own sessions at AC both count.</div></div>
+          <div class="card reveal"><div class="pill-n">6</div><div class="h3" style="margin-top:8px">Weekly missions</div><div class="muted">A new mission unlocks every Monday on your dashboard.</div></div>
+        </div>
+        <p style="margin-top:18px">Finish both and you’re an <b>official Summer Survivor</b> — exclusive merch plus entry into the major prize draw.</p>
+      </div>
+      <div class="rules">
+        <div class="eyebrow" style="padding-top:16px">The rules</div>
+        <ul class="rule-list">
+          <li><b>Scan in every visit.</b> Your fob scan is what logs your session on the scoreboard. If it’s not scanned, it doesn’t count.</li>
+          <li><b>One session per day.</b> ${esc(b.doubleRule||'').replace(/^Only one session counts per day\. ?/,'')}</li>
+          <li><b>Going away?</b> Plan ahead. The goal is 24 sessions over six weeks, not a rigid four every week.</li>
+          <li><b>Complete all 6 missions</b> within the challenge period.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec char">
+    <div class="wrap">
+      <div class="eyebrow">Your ${esc(b.fee)} Summer Pass includes</div>
+      <h2 class="h2">Your summer. Your pace. Your people.</h2>
+      <div class="grid g3" style="margin-top:20px">
+        ${[['📊','Six weeks of structure','A live scoreboard and accountability all summer.'],['🎯','Six weekly missions','Plus the chance to win weekly prizes.'],['✈️','Major prize draw','Every qualifying Survivor goes in the $4,500 Thailand draw.'],['🏖️','Culture Beach Club','An invite to the official Summer Survivor finale.'],['🧢','Exclusive finisher merch','Choose a beach towel or dad cap — not for sale anywhere.'],['🤝','A crew to train with','Stay motivated alongside people with the same goal.']]
+          .map(([i,t,d],n)=>`<div class="card inc reveal"><i>0${n+1}</i><div><div class="h3">${t}</div><div class="muted">${d}</div></div></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="prize reveal">
+        <span class="val">Major prize • valued at $4,500</span>
+        <div class="h1">Win your way<br>to Thailand<br>in 2027.</div>
+        <p style="max-width:600px;font-size:18px">One qualifying Survivor wins a package including flights, accommodation and a ticket to the 2027 Athletic Culture Thailand Fitness Retreat.</p>
+        <p class="muted" style="max-width:600px;color:#cfe9ec">Every qualifying Survivor goes into the draw automatically. The winner isn’t chosen on weight loss, strength or performance — just showing up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cream">
+    <div class="wrap">
+      <div class="eyebrow">Exclusive finisher merch</div>
+      <h2 class="h2">Pick your prize.</h2>
+      <p class="muted" style="max-width:560px;margin:0 0 20px">Every qualifying Survivor receives their choice of limited, not-for-sale Summer Survivor merch. You’ll choose when you register.</p>
+      <div class="merch" id="merchPick">
+        <div class="merch-card ${pickedMerch==='Beach Towel'?'sel':''}" data-merch="Beach Towel"><div class="merch-art towel"><span>SUMMER SURVIVOR</span></div><div class="h3">Beach Towel</div><div class="muted">For the beach days you earned.</div></div>
+        <div class="merch-card ${pickedMerch==='Dad Cap'?'sel':''}" data-merch="Dad Cap"><div class="merch-art cap"><span>SS 26/27</span></div><div class="h3">Dad Cap</div><div class="muted">Wear the summer you showed up for.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="beach reveal">
+        <div class="eyebrow">The official finale</div>
+        <h2 class="h2">Culture Beach Club</h2>
+        <p style="max-width:560px;font-size:18px;margin:0">Sunshine, music, beach games, good vibes and even better company. After six weeks of showing up, we’re bringing the AC community together for a day by the ocean.</p>
+        <p style="margin:14px 0 0;font-weight:600">Date and location coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap" style="max-width:820px">
+      <div class="eyebrow">FAQs</div>
+      <h2 class="h2">Good to know</h2>
+      ${[
+        ['How are my sessions tracked?','Scan your fob every time you enter. Your scans feed the live scoreboard on your Summer Survivor dashboard.'],
+        ['What counts as a session?','Any group class or your own training session at Athletic Culture.'],
+        ['Can I train twice in one day?',esc(b.doubleRule||'')],
+        ['I’m going away over the holidays. Can I still do it?','Absolutely. The target is 24 sessions across six weeks, so plan ahead and spread them out around your trip.'],
+        ['How do I pay?','The '+esc(b.fee)+' entry fee is debited automatically from your GymMaster profile once you register.'],
+        ['When do missions unlock?','A new mission unlocks every Monday from 21 December. You’ll only ever see the current week’s mission — no spoilers.'],
+        ['Is this a weight loss challenge?','No. No weigh-ins, no before-and-afters. We’re rewarding the people who keep showing up.']
+      ].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}
+    </div>
+  </section>
+
+  <section class="sec teal" id="register">
+    <div class="wrap">
+      <div id="regBox">${S.justRegistered ? successHTML() : formHTML()}</div>
+    </div>
+  </section>`;
+  startCountdown(); reveal(); bindTestBar(); bindLanding();
+}
+
+let pickedMerch = '';
+function formHTML(){
+  return `
+  <form class="form" id="regForm" novalidate>
+    <div class="eyebrow" style="color:#0f8597">Registrations close ${esc(nice(S.boot.regClose))}</div>
+    <h2 class="h2">Secure your Summer Pass</h2>
+    <div class="row2">
+      <label class="fld"><span>First name</span><input name="first" autocomplete="given-name" required></label>
+      <label class="fld"><span>Last name</span><input name="last" autocomplete="family-name" required></label>
+    </div>
+    <label class="fld"><span>Email (use the one on your AC membership)</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label class="fld"><span>Your finisher merch</span>
+      <select name="merch" id="merchSel" required>
+        <option value="">Choose your prize…</option>
+        <option ${pickedMerch==='Beach Towel'?'selected':''}>Beach Towel</option>
+        <option ${pickedMerch==='Dad Cap'?'selected':''}>Dad Cap</option>
+      </select>
+    </label>
+    <label class="fee"><input type="checkbox" name="feeAck" required>
+      <span>I understand the <b>${esc(S.boot.fee)} entry fee</b> will be automatically debited from my GymMaster profile when I register.</span></label>
+    <button class="btn" type="submit" style="width:100%">Secure my Summer Pass — ${esc(S.boot.fee)}</button>
+    <p class="err" id="regErr"></p>
+  </form>`;
+}
+function successHTML(){
+  const u=S.user||{};
+  return `
+  <div class="form" style="text-align:center">
+    <div class="lock-ico" style="background:#000;color:var(--teal)">✓</div>
+    <h2 class="h2">You’re in${u.first?', '+esc(u.first):''}!</h2>
+    <p>We’ve emailed you a confirmation with a link back to this page — <b>bookmark it</b>. It’s where your scoreboard and weekly missions will live.</p>
+    <p class="muted" style="color:#555">Summer Survivor kicks off <b>${esc(nice(S.boot.start))}</b>.</p>
+    <button class="btn" data-go="preview" style="margin-top:10px">Peek at your dashboard 🔒</button>
+  </div>`;
+}
+function bindLanding(){
+  document.querySelectorAll('[data-merch]').forEach(c=>c.onclick=()=>{
+    pickedMerch=c.getAttribute('data-merch');
+    document.querySelectorAll('[data-merch]').forEach(x=>x.classList.toggle('sel',x===c));
+    const sel=$('#merchSel'); if(sel) sel.value=pickedMerch;
+    toast(pickedMerch+' selected');
+  });
+  const f=$('#regForm'); if(!f) return;
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const fd=new FormData(f), btn=f.querySelector('button');
+    const data={first:fd.get('first'),last:fd.get('last'),email:fd.get('email'),phone:fd.get('phone'),merch:fd.get('merch'),feeAck:!!fd.get('feeAck'),forced:forced};
+    $('#regErr').textContent='';
+    if(!data.first||!data.last||!data.email||!data.phone){ $('#regErr').textContent='Please fill in every field.'; return; }
+    if(!data.merch){ $('#regErr').textContent='Pick your finisher merch.'; return; }
+    if(!data.feeAck){ $('#regErr').textContent='Please tick to acknowledge the entry fee.'; return; }
+    btn.disabled=true; btn.textContent='Registering…';
+    try{
+      const r=await call('register',data);
+      S.user={email:r.email,first:r.first}; store.set('user',S.user);
+      S.justRegistered=true; $('#regBox').innerHTML=successHTML();
+      toast('Registered! Check your inbox.');
+    }catch(err){ $('#regErr').textContent=err.message; btn.disabled=false; btn.textContent='Secure my Summer Pass — '+S.boot.fee; }
+  };
+}
+
+// ---------------------------------------------------------------- LOCKED TEASER
+function renderTeaser(){
+  const fake=['Jess M.','Liam N.','Sophie C.','Ben H.','Ava P.','You'].map((n,i)=>`<tr><td>${i+1}</td><td class="nm">${n}</td><td><div class="prog"><i style="width:${80-i*11}%"></i></div></td><td><div class="dots">${'<i class="on"></i>'.repeat(3-Math.min(i,3))}${'<i></i>'.repeat(3+Math.min(i,3))}</div></td></tr>`).join('');
+  app.innerHTML = testBar()+`
+  <section class="sec"><div class="wrap">
+    <div class="eyebrow">Your Summer Survivor dashboard</div>
+    <h2 class="h2">Something’s coming.</h2>
+    <p class="muted" style="max-width:640px">Once the challenge kicks off, this is where you’ll see the live scoreboard, unlock your weekly missions and share them with the crew. Keep an eye on this page.</p>
+    <div class="locked-wrap" style="margin-top:28px">
+      <div class="blur">
+        <div class="weeks" style="margin:0 0 20px">${[3,4,2,4,1,0].map((n,i)=>`<div class="wk"><div class="bar"><i style="height:${n*25}%"></i></div><small>Wk ${i+1}</small></div>`).join('')}</div>
+        <table class="board"><tbody>${fake}</tbody></table>
+      </div>
+      <div class="locked-over"><div>
+        <div class="lock-ico">🔒</div>
+        <div class="h3">Unlocks ${esc(nice(S.boot.start))}</div>
+        ${countdownHTML()}
+        <div style="margin-top:22px"><a class="btn" href="#" data-go="register">${S.user?'You’re registered ✓':'Register now — '+esc(S.boot.fee)}</a></div>
+      </div></div>
+    </div>
+    <div class="grid g3" style="margin-top:28px">
+      ${[['Scoreboard','See your sessions climb toward 24 — and how the crew is tracking.'],['Weekly missions','One new mission every Monday. No peeking ahead.'],['The Wall','Recipes, class pics and wins from everyone taking part.']].map(([t,d])=>`<div class="card"><div class="h3">${t} <span class="lk">🔒</span></div><div class="muted">${d}</div></div>`).join('')}
+    </div>
+  </div></section>`;
+  const cd=document.querySelector('.locked-over .countdown'); if(cd) cd.style.justifyContent='center';
+  startCountdown(); bindTestBar();
+}
+
+// ---------------------------------------------------------------- LOGIN
+function renderLogin(){
+  app.innerHTML = testBar()+`
+  <div class="wrap"><div class="login">
+    <div class="eyebrow">Summer Survivor 2026/27</div>
+    <h2 class="h2" style="margin-top:6px">Welcome back, Survivor.</h2>
+    <form class="form" id="loginForm">
+      <label class="fld"><span>Your registered email</span><input name="email" type="email" required autocomplete="email" placeholder="${IN_GAS?'':'try: test1@example.com'}"></label>
+      <button class="btn" style="width:100%">Open my dashboard</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </div></div>`;
+  bindTestBar();
+  $('#loginForm').onsubmit=async e=>{
+    e.preventDefault();
+    const email=new FormData(e.target).get('email');
+    try{ S.user=await call('login',email); store.set('user',S.user); route(); }
+    catch(err){ $('#loginErr').textContent=err.message; }
+  };
+}
+
+// ---------------------------------------------------------------- SCOREBOARD
+async function renderBoard(){
+  app.innerHTML = testBar()+'<div class="loading">Loading scoreboard…</div>'; bindTestBar();
+  let d; try{ d=await call('getDashboard',S.user.email,forced); }catch(e){ return failed(e); }
+  const me=d.me||{sessions:0,missions:0,doubles:0,bonus:0,survivor:false};
+  const t=S.boot.target, M=S.boot.missions;
+  const pct=Math.min(100,Math.round(me.sessions/t*100));
+  const left=Math.max(0,t-me.sessions);
+  app.innerHTML = testBar()+`
+  <div class="wrap">
+    <div class="dash-head">
+      <div class="eyebrow">Summer Survivor 2026/27 • Scoreboard</div>
+      <h2 class="h2" style="margin-top:6px">G’day, ${esc(S.user.first)}.</h2>
+      <div class="me">
+        <div class="ring" style="--p:${pct}"><div><div><b>${me.sessions}</b><small>of ${t} sessions</small></div></div></div>
+        <div>
+          ${me.survivor?'<span class="badge ok">★ Official Survivor</span>':`<span class="badge teal">${left} session${left===1?'':'s'} to go</span>`}
+          <div class="stats">
+            <div class="stat"><b>${me.missions}/${M}</b><small>Missions</small></div>
+            <div class="stat"><b>${me.bonus}</b><small>Bonus wins</small></div>
+            <div class="stat"><b>${me.doubles}/${S.boot.maxDoubles}</b><small>Double days used</small></div>
+            <div class="stat"><b>${d.totals.members}</b><small>Survivors training</small></div>
+          </div>
+          <div class="weeks">${d.weeks.map(w=>`<div class="wk"><div class="bar"><i style="height:${Math.min(100,w.sessions/4*100)}%"></i></div><b style="font-size:14px">${w.sessions}</b><br><small>Wk ${w.week}</small></div>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-head">
+      <div><div class="eyebrow">Leaderboard</div><h2 class="h2" style="margin:6px 0 0">The crew</h2></div>
+      <div class="muted" style="font-size:14px">${d.totals.sessions} sessions logged • ${d.totals.survivors} Survivor${d.totals.survivors===1?'':'s'} so far</div>
+    </div>
+    <p class="muted" style="font-size:14px;margin:0 0 6px">Updated daily from gym entry scans. Missing a session? Make sure you scan in — chat to the team at reception.</p>
+    <div style="overflow-x:auto">
+    <table class="board">
+      <thead><tr><th>#</th><th>Member</th><th>Sessions</th><th class="hide-sm">Missions</th><th></th></tr></thead>
+      <tbody>${d.board.map((r,i)=>`
+        <tr class="${r.me?'mine':''}">
+          <td>${i+1}</td>
+          <td class="nm">${esc(r.name)}${r.me?' <span class="badge teal" style="margin-left:4px">You</span>':''}</td>
+          <td><div style="display:flex;align-items:center;gap:10px"><div class="prog ${r.sessions>=t?'done':''}" style="flex:1"><i style="width:${Math.min(100,r.sessions/t*100)}%"></i></div><b style="min-width:44px">${r.sessions}/${t}</b></div></td>
+          <td class="hide-sm"><div class="dots">${Array.from({length:M},(_,k)=>`<i class="${k<r.missions?'on':''}"></i>`).join('')}</div></td>
+          <td>${r.survivor?'<span class="badge ok">★</span>':''}</td>
+        </tr>`).join('')}</tbody>
+    </table></div>
+    <div style="height:60px"></div>
+  </div>`;
+  bindTestBar();
+}
+
+// ---------------------------------------------------------------- MISSIONS
+async function renderMissions(){
+  app.innerHTML = testBar()+'<div class="loading">Loading missions…</div>'; bindTestBar();
+  let ms; try{ ms=await call('getMissions',S.user.email,forced); }catch(e){ return failed(e); }
+  app.innerHTML = testBar()+`
+  <div class="wrap page">
+    <div class="eyebrow">Weekly missions</div>
+    <h2 class="h2" style="margin-top:6px">One mission a week.<br>No spoilers.</h2>
+    <p class="muted" style="max-width:620px;margin:0 0 28px">A new mission unlocks every Monday. Complete all six (plus your 24 sessions) to become an official Survivor.</p>
+    <div class="missions">${ms.map(missionCard).join('')}</div>
+  </div>`;
+  bindTestBar();
+  document.querySelectorAll('form.up').forEach(bindUpload);
+}
+function missionCard(m){
+  if(!m.unlocked) return `
+    <div class="mission locked"><div class="wkno">0${m.week}</div>
+      <div class="eyebrow" style="color:var(--muted)">Week ${m.week}</div>
+      <div class="h3" style="margin-top:10px">🔒 Locked</div>
+      <div class="muted">Unlocks ${esc(nice(m.unlocks))}</div></div>`;
+  const doneBadge = m.done ? '<span class="badge ok">✓ Complete</span>' : '<span class="badge teal">Open now</span>';
+  let action='';
+  if(m.type==='upload'){
+    action = `<form class="up" data-week="${m.week}">
+      <label class="drop"><input type="file" name="file" accept="image/*,.heic,application/pdf"><span class="fname">+ Add a photo or PDF</span></label>
+      <textarea name="caption" maxlength="500" placeholder="Add a caption (optional)…"></textarea>
+      <button class="btn sm" style="width:100%">${m.done?'Share another':'Submit mission'}</button>
+      <p class="err"></p></form>`;
+  } else {
+    action = `<div class="card" style="margin-top:14px;padding:14px;font-size:15px">Tracked automatically from your entry scans — nothing to upload. Just keep showing up.</div>`;
+  }
+  return `
+    <div class="mission open ${m.done?'done':''}"><div class="wkno">0${m.week}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="eyebrow">Week ${m.week}</span>${doneBadge}</div>
+      <div class="h3" style="margin-top:12px;font-size:22px">${esc(m.title)}</div>
+      <p style="margin:6px 0 0;color:#dfe7e9">${esc(m.description)}</p>
+      ${m.bonus?`<div class="bonus">★ <span>${esc(m.bonus)}${m.bonusDone?' — <b>achieved!</b>':''}</span></div>`:''}
+      ${m.prize && m.prize!=='TBC'?`<p class="muted" style="font-size:14px;margin:10px 0 0">Weekly prize: ${esc(m.prize)}</p>`:''}
+      ${action}
+    </div>`;
+}
+function bindUpload(f){
+  const input=f.querySelector('input[type=file]'), lab=f.querySelector('.fname'), err=f.querySelector('.err'), btn=f.querySelector('button');
+  input.onchange=()=>{ lab.textContent = input.files[0] ? '✓ '+input.files[0].name : '+ Add a photo or PDF'; };
+  f.onsubmit=async e=>{
+    e.preventDefault(); err.textContent='';
+    const file=input.files[0];
+    if(!file){ err.textContent='Choose a photo or PDF first.'; return; }
+    if(file.size>10*1024*1024){ err.textContent='Files must be under 10 MB.'; return; }
+    btn.disabled=true; btn.textContent='Uploading…';
+    try{
+      const {data,mime}=await prepFile(file);
+      await call('submitMission',{email:S.user.email,week:f.dataset.week,name:file.name,mime:mime,data:data,caption:f.caption.value,forced:forced});
+      toast('Mission submitted! 🎉 It’s on the Wall.');
+      renderMissions();
+    }catch(x){ err.textContent=x.message; btn.disabled=false; btn.textContent='Submit mission'; }
+  };
+}
+// Downscale large photos in the browser before upload (keeps uploads fast on mobile)
+function prepFile(file){
+  return new Promise((res,rej)=>{
+    const isImg=/^image\/(jpeg|png|webp)$/.test(file.type);
+    const r=new FileReader();
+    r.onerror=()=>rej(new Error('Couldn’t read that file.'));
+    r.onload=()=>{
+      if(!isImg) return res({data:String(r.result).split(',')[1], mime:file.type || (file.name.toLowerCase().endsWith('.heic')?'image/heic':'application/octet-stream')});
+      const img=new Image();
+      img.onload=()=>{
+        const max=1800, k=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        res({data:c.toDataURL('image/jpeg',.85).split(',')[1], mime:'image/jpeg'});
+      };
+      img.onerror=()=>res({data:String(r.result).split(',')[1], mime:file.type});
+      img.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+// ---------------------------------------------------------------- WALL
+async function renderWall(){
+  app.innerHTML = testBar()+'<div class="loading">Loading the Wall…</div>'; bindTestBar();
+  let posts, ms;
+  try{ [posts,ms]=await Promise.all([call('getWall',S.user.email,S.wallWeek), call('getMissions',S.user.email,forced)]); }catch(e){ return failed(e); }
+  const open=ms.filter(m=>m.unlocked && m.type==='upload');
+  app.innerHTML = testBar()+`
+  <div class="wrap page">
+    <div class="eyebrow">The Wall</div>
+    <h2 class="h2" style="margin-top:6px">Good times. Good people.</h2>
+    <p class="muted" style="max-width:620px;margin:0 0 22px">Every mission upload lands here. Show some love to the crew.</p>
+    <div class="filters">
+      <button class="chip ${!S.wallWeek?'on':''}" data-wk="0">All</button>
+      ${open.map(m=>`<button class="chip ${S.wallWeek===m.week?'on':''}" data-wk="${m.week}">Wk ${m.week}: ${esc(m.title)}</button>`).join('')}
+    </div>
+    ${posts.length?`<div class="wall">${posts.map(postHTML).join('')}</div>`:`<div class="empty">Nothing here yet. Be the first — head to <a href="#" data-go="missions">Missions</a> and share yours.</div>`}
+  </div>`;
+  bindTestBar();
+  document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{ S.wallWeek=Number(b.dataset.wk); renderWall(); });
+  document.querySelectorAll('.like').forEach(b=>b.onclick=async()=>{
+    const on=!b.classList.contains('on'); const n=b.querySelector('span');
+    b.classList.toggle('on',on); n.textContent=Number(n.textContent)+(on?1:-1);
+    try{ await call('toggleReaction',S.user.email,b.dataset.id); }catch(e){ toast(e.message); }
+  });
+}
+function postHTML(p){
+  const media = /pdf/.test(p.mime)
+    ? `<a class="pdf" href="https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/view" target="_blank" rel="noopener"><b>PDF</b><span>Open ${esc(p.name)}’s file</span></a>`
+    : `<div class="media"><img loading="lazy" alt="Mission upload from ${esc(p.name)}" src="${p.thumb||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.fileId)+'&sz=w900')}"></div>`;
+  const d=new Date(p.when);
+  return `<article class="post">${media}<div class="meta">
+    <div class="who"><b>${esc(p.name)}</b><span class="badge">Wk ${p.week}</span></div>
+    ${p.caption?`<div class="cap">${esc(p.caption)}</div>`:''}
+    <div class="who"><span class="muted" style="font-size:12px">${isNaN(d)?'':d.getDate()+' '+MONTHS[d.getMonth()]}</span>
+    <button class="like ${p.liked?'on':''}" data-id="${esc(p.id)}">🔥 <span>${p.likes}</span></button></div>
+  </div></article>`;
+}
+
+// ---------------------------------------------------------------- CALENDAR
+async function renderCalendar(){
+  app.innerHTML = testBar()+'<div class="loading">Loading calendar…</div>'; bindTestBar();
+  let ms, d; try{ [ms,d]=await Promise.all([call('getMissions',S.user.email,forced), call('getDashboard',S.user.email,forced)]); }catch(e){ return failed(e); }
+  const trained=new Set(d.myDays||[]);
+  const today=S.boot.today;
+  const events={
+    '2026-12-24':[['h','Christmas Eve']],'2026-12-25':[['h','Christmas Day']],'2026-12-26':[['h','Boxing Day']],
+    '2026-12-31':[['h','NYE']],'2027-01-01':[['h','New Year’s Day']],'2027-01-26':[['h','Australia Day']],
+    [S.boot.end]:[['f','Final day!']]
+  };
+  ms.forEach(m=>{ (events[m.unlocks]=events[m.unlocks]||[]).unshift(['m','Mission '+m.week+(m.unlocked&&m.title?': '+m.title:' unlocks')]); });
+  const start=pd(S.boot.start);
+  let cells='';
+  for(let w=0;w<6;w++){
+    cells+=`<div class="wk-label">Week ${w+1}</div>`;
+    for(let i=0;i<7;i++){
+      const dt=new Date(start.getFullYear(),start.getMonth(),start.getDate()+w*7+i), k=iso(dt);
+      const ev=(events[k]||[]).map(([c,l])=>`<div class="ev ${c}">${esc(l)}</div>`).join('');
+      cells+=`<div class="day ${k===today?'today':''} ${k<today?'past':''} ${trained.has(k)?'trained':''}"><div class="n">${dt.getDate()} ${dt.getDate()===1||(w===0&&i===0)?MONTHS[dt.getMonth()]:''}</div>${ev}</div>`;
+    }
+  }
+  app.innerHTML = testBar()+`
+  <div class="wrap page">
+    <div class="eyebrow">Calendar</div>
+    <h2 class="h2" style="margin-top:6px">Your six weeks</h2>
+    <div class="legend"><span><i style="background:var(--teal)"></i>Mission unlock</span><span><i style="background:rgba(95,207,223,.35)"></i>You trained</span><span><i style="background:rgba(255,255,255,.2)"></i>Holiday — check hours</span><span><i style="background:var(--sun)"></i>Finale</span></div>
+    <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${x}</div>`).join('')}${cells}</div>
+    <div class="beach" style="margin-top:34px;padding:34px">
+      <div class="eyebrow">After the finish line</div>
+      <div class="h2" style="margin:6px 0 8px">Culture Beach Club</div>
+      <p style="margin:0">The official Summer Survivor finale. Date and location announced soon — keep an eye on this page.</p>
+    </div>
+  </div>`;
+  bindTestBar();
+}
+
+function failed(e){ app.innerHTML = testBar()+`<div class="loading">Something went wrong: ${esc(e.message)}<br><br><button class="btn sm" onclick="location.reload()">Try again</button></div>`; bindTestBar(); }
+
+// ================================================================ DEMO BACKEND (only used outside Apps Script)
+const Mock = (function(){
+  const startISO='2026-12-21';
+  const db={
+    regs:[['Jess','Moore'],['Liam','Nguyen'],['Sophie','Clarke'],['Ben','Harris'],['Ava','Patel'],['Noah','King'],['Mia','Roberts'],['Jack','Taylor']]
+      .map((n,i)=>({first:n[0],last:n[1],email:'test'+(i+1)+'@example.com',merch:i%2?'Dad Cap':'Beach Towel',sessions:[19,16,14,22,11,9,24,7][i],missions:[3,2,3,2,1,1,3,0][i],doubles:[1,0,2,1,0,0,2,0][i],bonus:[1,0,1,0,0,0,1,0][i]})),
+    missions:[
+      [1,'Christmas Recipe Swap','Share your favourite festive recipe — a photo of the dish, a screenshot or a PDF. We’ll build a community cookbook on the Wall.','upload','','TBC'],
+      [2,'Attendance Streak','Train 5 days in a row this week. We’ll track it from your scans — nothing to upload.','auto','Bonus points for a 7-day streak','TBC'],
+      [3,'Class Mission','Jump into a group class you’ve never tried before. Upload a post-class pic.','upload','','TBC'],
+      [4,'Mission 4 — TBC','','upload','','TBC'],[5,'Mission 5 — TBC','','upload','','TBC'],[6,'Mission 6 — TBC','','upload','','TBC']],
+    wall:[
+      {id:'p1',when:'2026-12-23T08:00:00',name:'Sophie C.',week:1,caption:'Nan’s pavlova — the only Christmas dessert that matters 🍓',mime:'image/jpeg',thumb:svgThumb('#ffd2a8','#ff7a3d','PAVLOVA'),likes:12,liked:false},
+      {id:'p2',when:'2026-12-22T19:00:00',name:'Ben H.',week:1,caption:'Prawn + mango salad. Summer on a plate.',mime:'image/jpeg',thumb:svgThumb('#bfeef5','#5fcfdf','PRAWN SALAD'),likes:7,liked:true},
+      {id:'p3',when:'2026-12-22T12:00:00',name:'Jess M.',week:1,caption:'Grandma’s gingerbread recipe card',mime:'application/pdf',fileId:'demo',likes:4,liked:false}]
+  };
+  function svgThumb(bg,fg,t){ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="${420+t.length*8}"><rect width="100%" height="100%" fill="${bg}"/><circle cx="300" cy="200" r="120" fill="${fg}" opacity=".6"/><text x="300" y="${380+t.length*4}" font-family="Arial Black,Arial" font-weight="900" font-size="34" text-anchor="middle" fill="#000">${t}</text></svg>`); }
+  const wait=v=>new Promise(r=>setTimeout(()=>r(v),180));
+  const fail=m=>Promise.reject(new Error(m));
+  const todayISO=()=>{ const t=iso(new Date()); return forced==='live' && t<startISO ? '2026-12-29' : t; };
+  const phase=()=>forced==='live'?'live':forced==='reg'?'reg':(iso(new Date())<startISO?'reg':'live');
+  const find=e=>db.regs.find(r=>r.email===String(e||'').trim().toLowerCase());
+  return {
+    getBootstrap(){ return wait({phase:phase(),today:todayISO(),start:startISO,end:'2027-01-31',regClose:'2026-12-21',target:24,missions:6,fee:'$30',maxDoubles:2,doubleRule:'Only one session counts per day. On special double-session days (announced with the weekly missions) a morning and an evening session count as two.',registered:db.regs.length}); },
+    register(f){
+      const e=String(f.email||'').trim().toLowerCase();
+      if(find(e)) return fail('You’re already registered with this email. See you on the leaderboard!');
+      db.regs.push({first:f.first,last:f.last,email:e,merch:f.merch,sessions:0,missions:0,doubles:0,bonus:0});
+      return wait({ok:true,first:f.first,email:e});
+    },
+    login(e){ const m=find(e); return m?wait({email:m.email,first:m.first,last:m.last,merch:m.merch}):fail('We can’t find that email. Use the email you registered with.'); },
+    getDashboard(e){
+      const me=String(e).toLowerCase();
+      const board=db.regs.map(r=>({name:r.first+' '+r.last[0]+'.',me:r.email===me,sessions:r.sessions,doubles:r.doubles,missions:r.missions,bonus:r.bonus,survivor:r.sessions>=24&&r.missions>=6}))
+        .sort((a,b)=>(b.sessions+b.missions*2)-(a.sessions+a.missions*2));
+      const mine=db.regs.find(r=>r.email===me)||{sessions:0};
+      const days=[]; for(let i=0;i<Math.min(mine.sessions,9);i++){ const d=pd(startISO); d.setDate(d.getDate()+[0,1,2,3,5,7,8,9,10][i]); days.push(iso(d)); }
+      const per=[4,4,1,0,0,0];
+      return wait({phase:phase(),me:board.find(b=>b.me),weeks:per.map((n,i)=>({week:i+1,sessions:Math.min(n,Math.max(0,mine.sessions-per.slice(0,i).reduce((a,b)=>a+b,0)))})),myDays:days,board,
+        totals:{members:board.length,sessions:board.reduce((a,b)=>a+b.sessions,0),survivors:board.filter(b=>b.survivor).length}});
+    },
+    getMissions(e){
+      const t=todayISO(), me=find(e)||{missions:0};
+      return wait(db.missions.map(m=>{
+        const d=pd(startISO); d.setDate(d.getDate()+(m[0]-1)*7); const u=iso(d);
+        const open=phase()!=='reg' && t>=u;
+        const base={week:m[0],unlocks:u,unlocked:open,done:m[0]<=me.missions};
+        return open?Object.assign(base,{title:m[1],description:m[2],type:m[3],bonus:m[4],prize:m[5],bonusDone:false}):base;
+      }));
+    },
+    submitMission(p){
+      const me=find(p.email);
+      db.wall.unshift({id:'p'+Date.now(),when:new Date().toISOString(),name:me.first+' '+me.last[0]+'.',week:Number(p.week),caption:p.caption,mime:p.mime,
+        thumb:/pdf/.test(p.mime)?'':'data:'+p.mime+';base64,'+p.data,fileId:'demo',likes:0,liked:false});
+      if(me.missions<Number(p.week)) me.missions=Number(p.week);
+      return wait({ok:true});
+    },
+    getWall(e,w){ return wait(db.wall.filter(p=>!w||p.week===Number(w))); },
+    toggleReaction(e,id){ const p=db.wall.find(x=>x.id===id); if(p){ p.liked=!p.liked; p.likes+=p.liked?1:-1; } return wait({liked:p&&p.liked}); }
+  };
+})();
+
+boot();
+})();
+</script>
+</body>
+</html>
