@@ -416,8 +416,9 @@ document.addEventListener('click', e=>{
 function go(v){ S.view=v; window.scrollTo(0,0); route(); }
 
 function testBar(){
-  if (!forced && IN_GAS) return '';
-  const label = IN_GAS ? 'Preview mode: <b>'+esc(forced)+'</b>' : 'Demo preview (sample data)';
+  const LIVE = IN_GAS || (API_URL && params.get('demo')!=='1');
+  if (!forced && LIVE) return '';
+  const label = LIVE ? 'Preview mode: <b>'+esc(forced)+'</b>' : 'Demo preview (sample data)';
   const other = (S.boot.phase==='reg') ? 'live' : 'reg';
   return `<div class="testbar">${label} — <a href="#" id="flip">switch to ${other==='live'?'challenge (live) view':'registration view'}</a></div>`;
 }
