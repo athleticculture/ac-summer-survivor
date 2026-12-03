@@ -269,6 +269,26 @@ details.faq p{margin:8px 0 0;color:#aeb2b6;font-size:14px}
 .reveal.in{opacity:1;transform:none}
 
  
+.composer{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:12px;margin:0 0 16px}
+.composer textarea{width:100%;background:transparent;border:0;color:#fff;resize:vertical;min-height:52px;font-size:16px;outline:none;padding:4px}
+.composer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.attach{cursor:pointer;font-size:13px;color:var(--teal);border:1px solid rgba(95,207,223,.4);border-radius:999px;padding:7px 12px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attach input{display:none}
+.composer .err{margin:6px 0 0}
+.post.text-only{background:linear-gradient(160deg,#12292d,var(--panel) 70%)}
+.post.text-only .cap{font-size:15px;color:#fff;margin:8px 0 10px}
+.ev.e{background:#fff;color:#111}
+.ev.c{background:#a78bfa;color:#160b33}
+.upcoming{max-width:640px}
+.up-row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.up-date{flex:0 0 46px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 0;line-height:1.1}
+.up-date b{display:block;font-family:var(--head);font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;font-size:17px;color:#fff}
+.up-date small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.up-title{font-weight:500;color:#fff;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+.dot.m{background:var(--teal)}.dot.h{background:rgba(255,255,255,.35)}.dot.f{background:var(--sun)}.dot.e{background:#fff}.dot.c{background:#a78bfa}
+
+ 
 @media (max-width:720px){
   :root{--navh:calc(62px + env(safe-area-inset-bottom))}
   body{font-size:15px}
@@ -519,7 +539,7 @@ function renderLanding(){
         <div class="eyebrow" style="padding-top:16px">The rules</div>
         <ul class="rule-list">
           <li><b>Scan in every visit.</b> Your fob scan is what logs your session on the scoreboard. If it’s not scanned, it doesn’t count.</li>
-          <li><b>One session per day.</b> ${esc(b.doubleRule||'').replace(/^Only one session counts per day\. ?/,'')}</li>
+          <li><b>Double sessions:</b> ${esc(b.doubleRule||'')}</li>
           <li><b>Going away?</b> Plan ahead. The goal is 24 sessions over six weeks, not a rigid four every week.</li>
           <li><b>Complete all 6 missions</b> within the challenge period.</li>
         </ul>
@@ -665,7 +685,7 @@ function renderTeaser(){
   <section class="sec"><div class="wrap">
     <div class="eyebrow">Your Summer Survivor dashboard</div>
     <h2 class="h2">Something’s coming.</h2>
-    <p class="muted" style="max-width:640px">Once the challenge kicks off, this is where you’ll see the live scoreboard, unlock your weekly missions and share them with the crew. Keep an eye on this page.</p>
+    <p class="muted" style="max-width:640px">Once the challenge kicks off, this is where you’ll see the live scoreboard, unlock your weekly missions and share your wins with the crew. Keep an eye on this page.</p>
     <div class="locked-wrap" style="margin-top:28px">
       <div class="blur">
         <div class="weeks" style="margin:0 0 20px">${[3,4,2,4,1,0].map((n,i)=>`<div class="wk"><div class="bar"><i style="height:${n*25}%"></i></div><small>Wk ${i+1}</small></div>`).join('')}</div>
@@ -679,7 +699,7 @@ function renderTeaser(){
       </div></div>
     </div>
     <div class="grid g3" style="margin-top:28px">
-      ${[['Scoreboard','See your sessions climb toward 24 — and how the crew is tracking.'],['Weekly missions','One new mission every Monday. No peeking ahead.'],['The Wall','Recipes, class pics and wins from everyone taking part.']].map(([t,d])=>`<div class="card"><div class="h3">${t} <span class="lk">🔒</span></div><div class="muted">${d}</div></div>`).join('')}
+      ${[['Scoreboard','See your sessions climb toward 24 — and how the crew is tracking.'],['Weekly missions','One new mission every Monday. No peeking ahead.'],['The Wall','Training pics, wins and shout-outs from everyone taking part.']].map(([t,d])=>`<div class="card"><div class="h3">${t} <span class="lk">🔒</span></div><div class="muted">${d}</div></div>`).join('')}
     </div>
   </div></section>`;
   const cd=document.querySelector('.locked-over .countdown'); if(cd) cd.style.justifyContent='center';
@@ -840,35 +860,59 @@ function prepFile(file){
 // ---------------------------------------------------------------- WALL
 async function renderWall(){
   app.innerHTML = testBar()+'<div class="loading">Loading the Wall…</div>'; bindTestBar();
-  let posts, ms;
-  try{ [posts,ms]=await Promise.all([call('getWall',S.user.email,S.wallWeek), call('getMissions',S.user.email,forced)]); }catch(e){ return failed(e); }
-  const open=ms.filter(m=>m.unlocked && m.type==='upload');
+  let posts;
+  try{ posts=await call('getWall',S.user.email,S.wallWeek||''); }catch(e){ return failed(e); }
+  const chips=[['','All'],['g','Posts'],['m','Mission uploads']];
+  const shown = S.wallWeek==='m' ? posts.filter(p=>p.week>0) : posts;
   app.innerHTML = testBar()+`
   <div class="wrap page">
     <div class="eyebrow">The Wall</div>
-    <h2 class="h2" style="margin-top:6px">Good times. Good people.</h2>
-    <p class="muted" style="max-width:620px;margin:0 0 22px">Every mission upload lands here. Show some love to the crew.</p>
-    <div class="filters">
-      <button class="chip ${!S.wallWeek?'on':''}" data-wk="0">All</button>
-      ${open.map(m=>`<button class="chip ${S.wallWeek===m.week?'on':''}" data-wk="${m.week}">Wk ${m.week}: ${esc(m.title)}</button>`).join('')}
-    </div>
-    ${posts.length?`<div class="wall">${posts.map(postHTML).join('')}</div>`:`<div class="empty">Nothing here yet. Be the first — head to <a href="#" data-go="missions">Missions</a> and share yours.</div>`}
+    <h2 class="h2" style="margin-top:6px">Share the summer.</h2>
+    <p class="muted" style="max-width:620px;margin:0 0 18px">Training pics, wins, sweaty selfies, a quick shout-out to your crew. Post anything that keeps the summer energy up.</p>
+    <form class="composer" id="composer">
+      <textarea name="text" maxlength="1000" rows="2" placeholder="What’s your win today, ${esc(S.user.first||'Survivor')}?"></textarea>
+      <div class="composer-bar">
+        <label class="attach"><input type="file" name="file" accept="image/*,.heic,application/pdf"><span class="fname">+ Photo</span></label>
+        <button class="btn sm" type="submit">Post</button>
+      </div>
+      <p class="err"></p>
+    </form>
+    <div class="filters">${chips.map(([k,l])=>`<button class="chip ${(S.wallWeek||'')===k?'on':''}" data-wk="${k}">${l}</button>`).join('')}</div>
+    ${shown.length?`<div class="wall">${shown.map(postHTML).join('')}</div>`:`<div class="empty">Nothing here yet. Be the first to post!</div>`}
   </div>`;
   bindTestBar();
-  document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{ S.wallWeek=Number(b.dataset.wk); renderWall(); });
+  document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{ S.wallWeek=b.dataset.wk; renderWall(); });
   document.querySelectorAll('.like').forEach(b=>b.onclick=async()=>{
     const on=!b.classList.contains('on'); const n=b.querySelector('span');
     b.classList.toggle('on',on); n.textContent=Number(n.textContent)+(on?1:-1);
     try{ await call('toggleReaction',S.user.email,b.dataset.id); }catch(e){ toast(e.message); }
   });
+  const f=$('#composer'), input=f.querySelector('input[type=file]'), lab=f.querySelector('.fname'), err=f.querySelector('.err'), btn=f.querySelector('button');
+  input.onchange=()=>{ lab.textContent = input.files[0] ? '✓ '+input.files[0].name : '+ Photo'; };
+  f.onsubmit=async e=>{
+    e.preventDefault(); err.textContent='';
+    const text=f.text.value.trim(), file=input.files[0];
+    if(!text && !file){ err.textContent='Write something or add a photo.'; return; }
+    if(file && file.size>10*1024*1024){ err.textContent='Files must be under 10 MB.'; return; }
+    btn.disabled=true; btn.textContent='Posting…';
+    try{
+      const payload={email:S.user.email,text:text,forced:forced};
+      if(file){ const p=await prepFile(file); payload.data=p.data; payload.mime=p.mime; payload.name=file.name; }
+      await call('postToWall',payload);
+      toast('Posted! 🔥'); S.wallWeek=''; renderWall();
+    }catch(x){ err.textContent=x.message; btn.disabled=false; btn.textContent='Post'; }
+  };
 }
 function postHTML(p){
-  const media = /pdf/.test(p.mime)
-    ? `<a class="pdf" href="https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/view" target="_blank" rel="noopener"><b>PDF</b><span>Open ${esc(p.name)}’s file</span></a>`
-    : `<div class="media"><img loading="lazy" alt="Mission upload from ${esc(p.name)}" src="${p.thumb||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.fileId)+'&sz=w900')}"></div>`;
+  let media='';
+  if(p.fileId || p.thumb){
+    media = /pdf/.test(p.mime)
+      ? `<a class="pdf" href="https://drive.google.com/file/d/${encodeURIComponent(p.fileId)}/view" target="_blank" rel="noopener"><b>PDF</b><span>Open ${esc(p.name)}’s file</span></a>`
+      : `<div class="media"><img loading="lazy" alt="Post from ${esc(p.name)}" src="${p.thumb||('https://drive.google.com/thumbnail?id='+encodeURIComponent(p.fileId)+'&sz=w900')}"></div>`;
+  }
   const d=new Date(p.when);
-  return `<article class="post">${media}<div class="meta">
-    <div class="who"><b>${esc(p.name)}</b><span class="badge">Wk ${p.week}</span></div>
+  return `<article class="post ${media?'':'text-only'}">${media}<div class="meta">
+    <div class="who"><b>${esc(p.name)}</b>${p.week?`<span class="badge">Mission ${p.week}</span>`:''}</div>
     ${p.caption?`<div class="cap">${esc(p.caption)}</div>`:''}
     <div class="who"><span class="muted" style="font-size:12px">${isNaN(d)?'':d.getDate()+' '+MONTHS[d.getMonth()]}</span>
     <button class="like ${p.liked?'on':''}" data-id="${esc(p.id)}">🔥 <span>${p.likes}</span></button></div>
@@ -876,34 +920,38 @@ function postHTML(p){
 }
 
 // ---------------------------------------------------------------- CALENDAR
+const EV_CLASS={mission:'m',holiday:'h',finale:'f',event:'e',class:'c'};
 async function renderCalendar(){
   app.innerHTML = testBar()+'<div class="loading">Loading calendar…</div>'; bindTestBar();
-  let ms, d; try{ [ms,d]=await Promise.all([call('getMissions',S.user.email,forced), call('getDashboard',S.user.email,forced)]); }catch(e){ return failed(e); }
+  let ms, d, cal; try{ [ms,d,cal]=await Promise.all([call('getMissions',S.user.email,forced), call('getDashboard',S.user.email,forced), call('getCalendar')]); }catch(e){ return failed(e); }
   const trained=new Set(d.myDays||[]);
   const today=S.boot.today;
-  const events={
-    '2026-12-24':[['h','Christmas Eve']],'2026-12-25':[['h','Christmas Day']],'2026-12-26':[['h','Boxing Day']],
-    '2026-12-31':[['h','NYE']],'2027-01-01':[['h','New Year’s Day']],'2027-01-26':[['h','Australia Day']],
-    [S.boot.end]:[['f','Final day!']]
-  };
-  ms.forEach(m=>{ (events[m.unlocks]=events[m.unlocks]||[]).unshift(['m','Mission '+m.week+(m.unlocked&&m.title?': '+m.title:' unlocks')]); });
+  const list=[];
+  ms.forEach(m=>list.push({date:m.unlocks,type:'mission',title:'Mission '+m.week+(m.unlocked&&m.title?': '+m.title:' unlocks'),details:''}));
+  (cal||[]).forEach(e=>list.push(e));
+  list.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.type==='mission'?-1:1));
+  const byDay={}; list.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
   const start=pd(S.boot.start);
   let cells='';
   for(let w=0;w<6;w++){
     cells+=`<div class="wk-label">Week ${w+1}</div>`;
     for(let i=0;i<7;i++){
       const dt=new Date(start.getFullYear(),start.getMonth(),start.getDate()+w*7+i), k=iso(dt);
-      const ev=(events[k]||[]).map(([c,l])=>`<div class="ev ${c}">${esc(l)}</div>`).join('');
+      const ev=(byDay[k]||[]).map(e=>`<div class="ev ${EV_CLASS[e.type]||'e'}" title="${esc(e.title+(e.details?' — '+e.details:''))}">${esc(e.title)}</div>`).join('');
       cells+=`<div class="day ${k===today?'today':''} ${k<today?'past':''} ${trained.has(k)?'trained':''}"><div class="n">${dt.getDate()} ${dt.getDate()===1||(w===0&&i===0)?MONTHS[dt.getMonth()]:''}</div>${ev}</div>`;
     }
   }
+  const upcoming=list.filter(e=>e.date>=today).slice(0,8);
   app.innerHTML = testBar()+`
   <div class="wrap page">
     <div class="eyebrow">Calendar</div>
     <h2 class="h2" style="margin-top:6px">Your six weeks</h2>
-    <div class="legend"><span><i style="background:var(--teal)"></i>Mission unlock</span><span><i style="background:rgba(95,207,223,.35)"></i>You trained</span><span><i style="background:rgba(255,255,255,.2)"></i>Holiday — check hours</span><span><i style="background:var(--sun)"></i>Finale</span></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>Mission unlock</span><span><i style="background:#fff"></i>Event</span><span><i style="background:#a78bfa"></i>Class</span><span><i style="background:rgba(255,255,255,.2)"></i>Holiday — check hours</span><span><i style="background:var(--sun)"></i>Finale</span><span><i style="background:rgba(95,207,223,.35)"></i>You trained</span></div>
     <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${x}</div>`).join('')}${cells}</div>
-    <div class="beach" style="margin-top:34px;padding:34px">
+    ${upcoming.length?`<div class="upcoming"><div class="eyebrow" style="margin:28px 0 10px">Coming up</div>${upcoming.map(e=>`
+      <div class="up-row"><div class="up-date"><b>${pd(e.date).getDate()}</b><small>${MONTHS[pd(e.date).getMonth()]}</small></div>
+      <div><div class="up-title"><i class="dot ${EV_CLASS[e.type]||'e'}"></i>${esc(e.title)}</div>${e.details?`<div class="muted" style="font-size:13px">${esc(e.details)}</div>`:''}</div></div>`).join('')}</div>`:''}
+    <div class="beach" style="margin-top:28px">
       <div class="eyebrow">After the finish line</div>
       <div class="h2" style="margin:6px 0 8px">Culture Beach Club</div>
       <p style="margin:0">The official Summer Survivor finale. Date and location announced soon — keep an eye on this page.</p>
@@ -928,7 +976,8 @@ const Mock = (function(){
     wall:[
       {id:'p1',when:'2026-12-23T08:00:00',name:'Sophie C.',week:1,caption:'Nan’s pavlova — the only Christmas dessert that matters 🍓',mime:'image/jpeg',thumb:svgThumb('#ffd2a8','#ff7a3d','PAVLOVA'),likes:12,liked:false},
       {id:'p2',when:'2026-12-22T19:00:00',name:'Ben H.',week:1,caption:'Prawn + mango salad. Summer on a plate.',mime:'image/jpeg',thumb:svgThumb('#bfeef5','#5fcfdf','PRAWN SALAD'),likes:7,liked:true},
-      {id:'p3',when:'2026-12-22T12:00:00',name:'Jess M.',week:1,caption:'Grandma’s gingerbread recipe card',mime:'application/pdf',fileId:'demo',likes:4,liked:false}]
+      {id:'p3',when:'2026-12-22T12:00:00',name:'Jess M.',week:1,caption:'Grandma’s gingerbread recipe card',mime:'application/pdf',fileId:'demo',likes:4,liked:false},
+      {id:'p4',when:'2026-12-23T06:30:00',name:'Liam N.',week:0,caption:'5am crew showing up in the rain. Day 3 done ✅',mime:'',fileId:'',likes:9,liked:false}]
   };
   function svgThumb(bg,fg,t){ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="${420+t.length*8}"><rect width="100%" height="100%" fill="${bg}"/><circle cx="300" cy="200" r="120" fill="${fg}" opacity=".6"/><text x="300" y="${380+t.length*4}" font-family="Arial Black,Arial" font-weight="900" font-size="34" text-anchor="middle" fill="#000">${t}</text></svg>`); }
   const wait=v=>new Promise(r=>setTimeout(()=>r(v),180));
@@ -937,7 +986,7 @@ const Mock = (function(){
   const phase=()=>forced==='live'?'live':forced==='reg'?'reg':(iso(new Date())<startISO?'reg':'live');
   const find=e=>db.regs.find(r=>r.email===String(e||'').trim().toLowerCase());
   return {
-    getBootstrap(){ return wait({phase:phase(),today:todayISO(),start:startISO,end:'2027-01-31',regClose:'2026-12-21',target:24,missions:6,fee:'$30',maxDoubles:2,doubleRule:'Only one session counts per day. On special double-session days (announced with the weekly missions) a morning and an evening session count as two.',registered:db.regs.length}); },
+    getBootstrap(){ return wait({phase:phase(),today:todayISO(),start:startISO,end:'2027-01-31',regClose:'2026-12-21',target:24,missions:6,fee:'$30',maxDoubles:2,doubleRule:'Maximum of TWO double-session days across the six weeks. One session must be in the morning and one in the evening; no back-to-back sessions. Entry scans will be checked. Group classes and individual training sessions at Athletic Culture both count.',registered:db.regs.length}); },
     register(f){
       const e=String(f.email||'').trim().toLowerCase();
       if(find(e)) return fail('You’re already registered with this email. See you on the leaderboard!');
@@ -971,7 +1020,9 @@ const Mock = (function(){
       if(me.missions<Number(p.week)) me.missions=Number(p.week);
       return wait({ok:true});
     },
-    getWall(e,w){ return wait(db.wall.filter(p=>!w||p.week===Number(w))); },
+    getWall(e,w){ return wait(db.wall.filter(p=>!w||(w==='g'?!p.week:p.week===Number(w)))); },
+    postToWall(p){ const me=find(p.email); db.wall.unshift({id:'p'+Date.now(),when:new Date().toISOString(),name:me.first+' '+me.last[0]+'.',week:0,caption:p.text,mime:p.mime||'',thumb:p.data&&!/pdf/.test(p.mime)?'data:'+p.mime+';base64,'+p.data:'',fileId:p.data?'demo':'',likes:0,liked:false}); return wait({ok:true}); },
+    getCalendar(){ return wait([{date:'2026-12-21',title:'Summer Survivor kicks off',type:'event',details:'Mission 1 unlocks.'},{date:'2026-12-24',title:'Christmas Eve',type:'holiday',details:'Check reception for opening hours.'},{date:'2026-12-25',title:'Christmas Day',type:'holiday',details:''},{date:'2026-12-26',title:'Boxing Day',type:'holiday',details:''},{date:'2026-12-31',title:'New Year’s Eve',type:'holiday',details:''},{date:'2027-01-01',title:'New Year’s Day',type:'holiday',details:''},{date:'2027-01-26',title:'Australia Day',type:'holiday',details:''},{date:'2027-01-31',title:'Final day',type:'finale',details:'Last day to get your sessions and missions in.'}]); },
     toggleReaction(e,id){ const p=db.wall.find(x=>x.id===id); if(p){ p.liked=!p.liked; p.likes+=p.liked?1:-1; } return wait({liked:p&&p.liked}); }
   };
 })();
