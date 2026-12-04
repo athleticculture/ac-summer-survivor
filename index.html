@@ -875,13 +875,13 @@ async function renderWall(){
   app.innerHTML = testBar()+'<div class="loading">Loading the Wall…</div>'; bindTestBar();
   let posts;
   try{ posts=await call('getWall',S.user.email,S.wallWeek||''); }catch(e){ return failed(e); }
-  const chips=[['','All'],['g','Posts'],['m','Mission uploads']];
+  const chips=[['','All'],['g','Posts'],['m','Mission entries']];
   const shown = S.wallWeek==='m' ? posts.filter(p=>p.week>0) : posts;
   app.innerHTML = testBar()+`
   <div class="wrap page">
     <div class="eyebrow">The Wall</div>
     <h2 class="h2" style="margin-top:6px">Share the summer.</h2>
-    <p class="muted" style="max-width:620px;margin:0 0 18px">Training pics, wins, sweaty selfies, a quick shout-out to your crew. Post anything that keeps the summer energy up.</p>
+    <p class="muted" style="max-width:620px;margin:0 0 18px">Training pics, wins, sweaty selfies, a quick shout-out to your crew. Post anything that keeps the summer energy up. Mission entries are uploaded on the Missions page and show up here automatically.</p>
     <form class="composer" id="composer">
       <textarea name="text" maxlength="1000" rows="2" placeholder="What’s your win today, ${esc(S.user.first||'Survivor')}?"></textarea>
       <div class="composer-bar">
@@ -891,7 +891,7 @@ async function renderWall(){
       <p class="err"></p>
     </form>
     <div class="filters">${chips.map(([k,l])=>`<button class="chip ${(S.wallWeek||'')===k?'on':''}" data-wk="${k}">${l}</button>`).join('')}</div>
-    ${shown.length?`<div class="wall">${shown.map(postHTML).join('')}</div>`:`<div class="empty">Nothing here yet. Be the first to post!</div>`}
+    ${shown.length?`<div class="wall">${shown.map(postHTML).join('')}</div>`:`<div class="empty">${S.wallWeek==='m'?'No mission entries yet. Upload yours on the Missions page.':'Nothing here yet. Be the first to post!'}</div>`}
   </div>`;
   bindTestBar();
   document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{ S.wallWeek=b.dataset.wk; renderWall(); });
