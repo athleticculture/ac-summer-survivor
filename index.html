@@ -382,10 +382,22 @@ const IN_GAS = typeof google !== 'undefined' && google.script && google.script.r
 const API_URL = window.SS_API_URL || '';
 function call(fn){
   const args = Array.prototype.slice.call(arguments,1);
+  return callOnce(fn,args).catch(e=>retryBusy(fn,args,e,1));
+}
+// If the server says it's busy (a big rush of sign-ups), wait a moment and try again quietly.
+function retryBusy(fn,args,e,n){
+  if(!/BUSY:/.test(e.message) || n>4) throw new Error(e.message.replace(/^.*BUSY: /,''));
+  return new Promise(r=>setTimeout(r,1500+Math.random()*2500*n)).then(()=>callOnce(fn,args)).catch(e2=>retryBusy(fn,args,e2,n+1));
+}
+function callOnce(fn,args){
   if (!IN_GAS && API_URL && params.get('demo')!=='1') {
-    return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
-      .then(r=>{ if(!r.ok) throw new Error('Server error ('+r.status+'). Please try again.'); return r.json(); })
-      .then(j=>{ if(j.error) throw new Error(j.error); return j.result; });
+    const ctl = window.AbortController ? new AbortController() : null;
+    const timer = ctl ? setTimeout(()=>ctl.abort(), 60000) : null;
+    return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args}),signal:ctl?ctl.signal:undefined})
+      .catch(()=>{ throw new Error('Couldn\u2019t reach the server. Check your connection and try again.'); })
+      .then(r=>r.text())
+      .then(t=>{ let j; try{ j=JSON.parse(t); }catch(e){ throw new Error('The server is busy right now. Please try again in a moment.'); } if(j.error) throw new Error(j.error); return j.result; })
+      .finally(()=>{ if(timer) clearTimeout(timer); });
   }
   if (!IN_GAS) return Mock[fn].apply(null,args);
   return new Promise((res,rej)=>{
@@ -527,21 +539,20 @@ function renderLanding(){
   <section class="sec" id="how">
     <div class="wrap grid g2" style="align-items:start;gap:40px">
       <div>
-        <div class="eyebrow">How to become a Survivor</div>
-        <h2 class="h2">Two things.<br>Six weeks.</h2>
+        <div class="eyebrow" style="margin-bottom:14px">How to become a Survivor</div>
         <div class="grid" style="gap:14px">
           <div class="card reveal"><div class="pill-n">24</div><div class="h3" style="margin-top:8px">Training sessions</div><div class="muted">Group classes and your own sessions at AC both count.</div></div>
           <div class="card reveal"><div class="pill-n">6</div><div class="h3" style="margin-top:8px">Weekly missions</div><div class="muted">A new mission unlocks every Monday on your dashboard.</div></div>
         </div>
-        <p style="margin-top:18px">Finish both and you’re an <b>official Summer Survivor</b> — exclusive merch plus entry into the major prize draw.</p>
+        <p style="margin-top:18px">Finish both and you’re an <b>official Summer Survivor</b> — score exclusive NFS merch plus entry into the major prize draw.</p>
       </div>
       <div class="rules">
         <div class="eyebrow" style="padding-top:16px">The rules</div>
         <ul class="rule-list">
-          <li><b>Scan in every visit.</b> Your fob scan is what logs your session on the scoreboard. If it’s not scanned, it doesn’t count.</li>
+          <li><b>Scan in every visit.</b> Your fob scan is what logs your session on the digital scoreboard. If it’s not scanned, it doesn’t count.</li>
           <li><b>Double sessions:</b> ${esc(b.doubleRule||'')}</li>
           <li><b>Going away?</b> Plan ahead. The goal is 24 sessions over six weeks, not a rigid four every week.</li>
-          <li><b>Complete all 6 missions</b> within the challenge period.</li>
+          <li><b>Complete all 6 weekly missions</b> within the challenge period.</li>
         </ul>
       </div>
     </div>
@@ -669,12 +680,14 @@ function bindLanding(){
     if(!data.merch){ $('#regErr').textContent='Pick your finisher merch.'; return; }
     if(!data.feeAck){ $('#regErr').textContent='Please tick to acknowledge the entry fee.'; return; }
     btn.disabled=true; btn.textContent='Registering…';
+    const slow=setTimeout(()=>{ btn.textContent='Almost there — lots of sign-ups right now…'; },6000);
     try{
       const r=await call('register',data);
+      clearTimeout(slow);
       S.user={email:r.email,first:r.first}; store.set('user',S.user);
       S.justRegistered=true; $('#regBox').innerHTML=successHTML();
       toast('Registered! Check your inbox.');
-    }catch(err){ $('#regErr').textContent=err.message; btn.disabled=false; btn.textContent='Secure my Summer Pass — '+S.boot.fee; }
+    }catch(err){ clearTimeout(slow); $('#regErr').textContent=err.message; btn.disabled=false; btn.textContent='Secure my Summer Pass — '+S.boot.fee; }
   };
 }
 
@@ -734,7 +747,7 @@ async function renderBoard(){
   const me=d.me||{sessions:0,missions:0,doubles:0,bonus:0,survivor:false};
   const t=S.boot.target, M=S.boot.missions;
   const pct=Math.min(100,Math.round(me.sessions/t*100));
-  const left=Math.max(0,t-me.sessions);
+  const left=Math.max(0,t-me.sessions-(me.applied||0));
   app.innerHTML = testBar()+`
   <div class="wrap">
     <div class="dash-head">
@@ -747,7 +760,7 @@ async function renderBoard(){
           <div class="stats">
             <div class="stat"><b>${me.missions}/${M}</b><small>Missions</small></div>
             <div class="stat"><b>${me.bonus}</b><small>Bonus wins</small></div>
-            <div class="stat"><b>${me.doubles}/${S.boot.maxDoubles}</b><small>Double days used</small></div>
+            <div class="stat"><b>${me.banked||0}/${S.boot.maxDoubles}</b><small>Doubles banked</small></div>
             <div class="stat"><b>${d.totals.members}</b><small>Survivors training</small></div>
           </div>
           <div class="weeks">${d.weeks.map(w=>`<div class="wk"><div class="bar"><i style="height:${Math.min(100,w.sessions/4*100)}%"></i></div><b style="font-size:14px">${w.sessions}</b><br><small>Wk ${w.week}</small></div>`).join('')}</div>
@@ -996,7 +1009,7 @@ const Mock = (function(){
     login(e){ const m=find(e); return m?wait({email:m.email,first:m.first,last:m.last,merch:m.merch}):fail('We can’t find that email. Use the email you registered with.'); },
     getDashboard(e){
       const me=String(e).toLowerCase();
-      const board=db.regs.map(r=>({name:r.first+' '+r.last[0]+'.',me:r.email===me,sessions:r.sessions,doubles:r.doubles,missions:r.missions,bonus:r.bonus,survivor:r.sessions>=24&&r.missions>=6}))
+      const board=db.regs.map(r=>({name:r.first+' '+r.last[0]+'.',me:r.email===me,sessions:r.sessions,doubles:r.doubles,banked:r.doubles,applied:Math.min(r.doubles,Math.max(0,24-r.sessions)),missions:r.missions,bonus:r.bonus,survivor:r.sessions+Math.min(r.doubles,Math.max(0,24-r.sessions))>=24&&r.missions>=6}))
         .sort((a,b)=>(b.sessions+b.missions*2)-(a.sessions+a.missions*2));
       const mine=db.regs.find(r=>r.email===me)||{sessions:0};
       const days=[]; for(let i=0;i<Math.min(mine.sessions,9);i++){ const d=pd(startISO); d.setDate(d.getDate()+[0,1,2,3,5,7,8,9,10][i]); days.push(iso(d)); }
