@@ -659,6 +659,7 @@ function successHTML(){
     <div class="lock-ico" style="background:#000;color:var(--teal)">✓</div>
     <h2 class="h2">You’re in${u.first?', '+esc(u.first):''}!</h2>
     <p>We’ve emailed you a confirmation with a link back to this page — <b>bookmark it</b>. It’s where your scoreboard and weekly missions will live.</p>
+    <p class="muted" style="color:#555;font-size:14px">Can’t see the email? Check your <b>junk or spam folder</b> and mark it as “Not spam” so you don’t miss any updates.</p>
     <p class="muted" style="color:#555">Summer Survivor kicks off <b>${esc(nice(S.boot.start))}</b>.</p>
     <button class="btn" data-go="preview" style="margin-top:10px">Peek at your dashboard 🔒</button>
   </div>`;
@@ -686,7 +687,7 @@ function bindLanding(){
       clearTimeout(slow);
       S.user={email:r.email,first:r.first}; store.set('user',S.user);
       S.justRegistered=true; $('#regBox').innerHTML=successHTML();
-      toast('Registered! Check your inbox.');
+      toast('Registered! Check your inbox (and junk folder).');
     }catch(err){ clearTimeout(slow); $('#regErr').textContent=err.message; btn.disabled=false; btn.textContent='Secure my Summer Pass — '+S.boot.fee; }
   };
 }
