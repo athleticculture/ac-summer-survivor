@@ -216,6 +216,13 @@ details.faq p{margin:8px 0 0;color:#aeb2b6;font-size:14px}
 .drop input{display:none}
 .mission textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line-2);border-radius:10px;padding:11px;color:#fff;resize:vertical;min-height:56px;margin-bottom:10px;font-size:16px}
 .mission .card{font-size:13.5px !important;padding:12px !important;color:#c4cacc}
+.items{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
+.items summary{cursor:pointer;padding:10px 12px;font-size:13.5px;font-weight:600;color:#dfe7e9;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.items summary::-webkit-details-marker{display:none}
+.items summary::after{content:'▾';color:var(--muted);transition:transform .2s}
+.items[open] summary::after{transform:rotate(180deg)}
+.items ul{margin:0;padding:0 12px 12px 30px;font-size:13.5px;color:#c4cacc;line-height:1.7}
+.jan-bonus{margin-top:28px}
 .bonus{display:flex;gap:8px;align-items:center;background:rgba(255,138,76,.1);border:1px solid rgba(255,138,76,.3);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:12px;color:#ffd9c2}
 
  
@@ -432,7 +439,7 @@ const swoosh = '<svg class="swoosh" viewBox="0 0 560 22" preserveAspectRatio="no
 function renderNav(){
   const live = S.boot.phase !== 'reg';
   const items = live
-    ? [['board','Scoreboard'],['missions','Missions'],['wall','Wall'],['calendar','Calendar']]
+    ? [['board','Scoreboard'],['missions','Missions'],['wall','Wall']]
     : [['home','Summer Pass'],['preview','Dashboard <span class="lk">🔒</span>']];
   if (live && S.user) items.push(['logout','Sign out']);
   nav.innerHTML = items.map(([k,l])=>`<button class="tab ${S.view===k?'on':''}" data-go="${k}">${l}</button>`).join('');
@@ -477,7 +484,6 @@ function route(){
   if (!S.user) return renderLogin();
   if (S.view==='missions') return renderMissions();
   if (S.view==='wall') return renderWall();
-  if (S.view==='calendar') return renderCalendar();
   return renderBoard();
 }
 
@@ -801,6 +807,7 @@ async function renderMissions(){
     <h2 class="h2" style="margin-top:6px">One mission a week.<br>No spoilers.</h2>
     <p class="muted" style="max-width:620px;margin:0 0 28px">A new mission unlocks every Monday. Complete all six (plus your 24 sessions) to become an official Survivor.</p>
     <div class="missions">${ms.map(missionCard).join('')}</div>
+    ${janBonusCard()}
   </div>`;
   bindTestBar();
   document.querySelectorAll('form.up').forEach(bindUpload);
@@ -826,11 +833,34 @@ function missionCard(m){
     <div class="mission open ${m.done?'done':''}"><div class="wkno">0${m.week}</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="eyebrow">Week ${m.week}</span>${doneBadge}</div>
       <div class="h3" style="margin-top:12px;font-size:22px">${esc(m.title)}</div>
-      <p style="margin:6px 0 0;color:#dfe7e9">${esc(m.description)}</p>
+      ${descHTML(m.description)}
       ${m.bonus?`<div class="bonus">★ <span>${esc(m.bonus)}${m.bonusDone?' — <b>achieved!</b>':''}</span></div>`:''}
       ${m.prize && m.prize!=='TBC'?`<p class="muted" style="font-size:14px;margin:10px 0 0">Weekly prize: ${esc(m.prize)}</p>`:''}
       ${action}
     </div>`;
+}
+// Description cell format: "Mission text || Item one; Item two; Item three" -> text + a dropdown list of items
+function descHTML(d){
+  const parts=String(d||'').split('||');
+  const items=(parts[1]||'').split(';').map(x=>x.trim()).filter(Boolean);
+  return `<p style="margin:6px 0 0;color:#dfe7e9">${esc(parts[0].trim())}</p>`+
+    (items.length?`<details class="items"><summary>Accepted donation items</summary><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>`:'');
+}
+// January extra bonus mission (separate from the six weekly missions)
+function janBonusCard(){
+  const UNLOCK='2027-01-01';
+  const open = iso(new Date()) >= UNLOCK;
+  const body = open
+    ? `<div class="h3" style="margin-top:12px;font-size:22px">7-Day Streak</div>
+       <p style="margin:6px 0 0;color:#dfe7e9">Complete a seven-day consecutive attendance streak at Athletic Culture and receive a FREE pair of AC socks!</p>
+       <div class="card" style="margin-top:14px;padding:14px;font-size:15px">Tracked from your entry scans — nothing to upload. Just keep showing up (and scan in every visit).</div>`
+    : `<div class="h3" style="margin-top:10px">🔒 Locked</div><div class="muted">Unlocks ${esc(nice(UNLOCK))}</div>`;
+  return `<div class="jan-bonus">
+    <div class="eyebrow">January — extra bonus mission</div>
+    <div class="missions" style="margin-top:12px"><div class="mission ${open?'open':'locked'}"><div class="wkno">★</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="eyebrow">Bonus</span>${open?'<span class="badge teal">Open now</span>':''}</div>
+      ${body}
+    </div></div></div>`;
 }
 function bindUpload(f){
   const input=f.querySelector('input[type=file]'), lab=f.querySelector('.fname'), err=f.querySelector('.err'), btn=f.querySelector('button');
@@ -983,10 +1013,12 @@ const Mock = (function(){
     regs:[['Jess','Moore'],['Liam','Nguyen'],['Sophie','Clarke'],['Ben','Harris'],['Ava','Patel'],['Noah','King'],['Mia','Roberts'],['Jack','Taylor']]
       .map((n,i)=>({first:n[0],last:n[1],email:'test'+(i+1)+'@example.com',merch:i%2?'Dad Cap':'Beach Towel',sessions:[19,16,14,22,11,9,24,7][i],missions:[3,2,3,2,1,1,3,0][i],doubles:[1,0,2,1,0,0,2,0][i],bonus:[1,0,1,0,0,0,1,0][i]})),
     missions:[
-      [1,'Christmas Recipe Swap','Share your favourite festive recipe — a photo of the dish, a screenshot or a PDF. We’ll build a community cookbook on the Wall.','upload','','TBC'],
-      [2,'Attendance Streak','Train 5 days in a row this week. We’ll track it from your scans — nothing to upload.','auto','Bonus points for a 7-day streak','TBC'],
-      [3,'Class Mission','Jump into a group class you’ve never tried before. Upload a post-class pic.','upload','','TBC'],
-      [4,'Mission 4 — TBC','','upload','','TBC'],[5,'Mission 5 — TBC','','upload','','TBC'],[6,'Mission 6 — TBC','','upload','','TBC']],
+      [1,'Christmas Giving Tree','Make a donation to our Christmas Giving Tree (see accepted donation items below). Snap a photo of your donation and upload it here. || Pasta sauce; Long-life full cream milk; Breakfast cereal; Tea; Coffee; Jellies; Shake pancake mix; Peanut butter; Jam; Vegemite; Tinned tuna; 2-minute noodles','upload','Receive an additional entry into the e-bike giveaway','TBC'],
+      [2,'Survivor Buddy Workout','Complete a workout with another Survivor participant. Upload a photo of you both after your session.','upload','','TBC'],
+      [3,'2027 Goals','Share your top three health and fitness goals for 2027, plus your biggest personal goal for the year. Write them down, snap a photo or screenshot, and add them to your caption.','upload','','TBC'],
+      [4,'Culture Cafe','Head to Culture Cafe and grab a coffee. Upload a photo with your cup. (Winter Survivors – don’t spoil the surprise for everyone else!)','upload','','TBC'],
+      [5,'Run or Ride','Complete a 30-minute run OR 60 minutes on the Concept2 BikeErg. Upload a photo or screenshot of your time.','upload','','TBC'],
+      [6,'75K Steps','Complete 75,000 steps across the week. Post a screenshot of your total steps at the end of the week.','upload','','TBC']],
     wall:[
       {id:'p1',when:'2026-12-23T08:00:00',name:'Sophie C.',week:1,caption:'Nan’s pavlova — the only Christmas dessert that matters 🍓',mime:'image/jpeg',thumb:svgThumb('#ffd2a8','#ff7a3d','PAVLOVA'),likes:12,liked:false},
       {id:'p2',when:'2026-12-22T19:00:00',name:'Ben H.',week:1,caption:'Prawn + mango salad. Summer on a plate.',mime:'image/jpeg',thumb:svgThumb('#bfeef5','#5fcfdf','PRAWN SALAD'),likes:7,liked:true},
